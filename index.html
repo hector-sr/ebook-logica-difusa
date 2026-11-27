@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ni 0 ni 1: El Mundo en Grises</title>
+<style>
+:root{--bg:#f4f1ea;--card:#fff;--tx:#1d1d22;--mut:#5d5d68;--ac:#e0562b;--ac2:#2b7de0;--ok:#1f9d55;--bd:#d9d4c7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15161a;--card:#202229;--tx:#f0eee8;--mut:#a5a5b2;--ac:#ff7a4d;--ac2:#5da2ff;--ok:#4cd68a;--bd:#363944}}
+:root[data-theme="dark"]{--bg:#15161a;--card:#202229;--tx:#f0eee8;--mut:#a5a5b2;--ac:#ff7a4d;--ac2:#5da2ff;--ok:#4cd68a;--bd:#363944}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:auto;padding:0 16px 60px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:8px 16px;border-bottom:1px solid var(--bd);z-index:5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+nav a{white-space:nowrap;font-size:13px;color:var(--tx);text-decoration:none;padding:4px 10px;border:1px solid var(--bd);border-radius:99px}
+.cover{text-align:center;padding:48px 8px 32px}
+.cover h1{font-size:clamp(38px,9vw,64px);line-height:1.05;margin:12px 0}
+.cover h1 span{background:linear-gradient(90deg,#000,#888,#fff);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1px var(--mut)}
+.tag{color:var(--mut)}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:10px 18px;font-size:16px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.alt{background:var(--card);color:var(--tx);border:1px solid var(--bd)}
+h2{font-size:28px;margin:48px 0 4px}h3{margin:24px 0 6px}
+.kick{color:var(--ac);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:14px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.two{grid-template-columns:1fr}}
+input[type=range]{width:100%;accent-color:var(--ac)}
+.row{display:flex;justify-content:space-between;gap:8px;font-weight:600}
+.bar{height:16px;background:var(--bd);border-radius:8px;overflow:hidden;margin:4px 0 10px}
+.bar i{display:block;height:100%;transition:width .2s}
+.big{font-size:44px;font-weight:800}
+svg{width:100%;height:auto;display:block}
+.q button{display:block;width:100%;text-align:left;margin:6px 0;padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:15px;cursor:pointer}
+.q button.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 20%,var(--card))}
+.q button.bad{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 20%,var(--card))}
+details{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:8px 14px;margin:8px 0}
+summary{cursor:pointer;font-weight:600}
+small,.note{color:var(--mut)}
+code{background:var(--bd);padding:1px 6px;border-radius:5px}
+textarea{width:100%;min-height:80px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);padding:8px;font:inherit}
+.ref{padding-left:2em;text-indent:-2em;margin:8px 0;font-size:14px}
+</style></head><body>
+<nav><a href="#portada">Portada</a><a href="#m1">1 · Saber qué</a><a href="#m2">2 · Saber cómo</a><a href="#lab">Mini-retos</a><a href="#ar">Realidad Aumentada</a><a href="#bot">IA</a><a href="#m3">3 · Saber ser</a><a href="#quiz">Reto final</a><a href="#refs">Referencias</a></nav>
+<main>
+<section class="cover" id="portada">
+<div class="kick">E-book interactivo · 14 a 18 años</div>
+<h1>Ni 0 ni 1:<br><span>el mundo en grises</span></h1>
+<p class="tag">Lógica difusa explicada con baterías, videojuegos y decisiones de la vida real.</p>
+<div class="card" style="text-align:left"><b>Pregunta detonadora (10 segundos):</b> ¿Tu celular al 20 % de batería está “cargado” o “descargado”? ¿Y al 21 %? Si dudaste, ya estás pensando en difuso.</div>
+<a class="btn" href="#m1">Empezar ↓</a>
+<p class="note">Autores: Hector Ulises Serrano Ramos y Pablo Israel Avalos Moreno</p>
+</section>
+
+<section id="m1">
+<div class="kick">Módulo 1 · Conocimiento declarativo (saber qué)</div>
+<h2>Lógica clásica vs. lógica difusa</h2>
+<p>En la <b>lógica clásica</b> todo es verdadero (1) o falso (0). Un interruptor: prendido o apagado. Pero la vida casi nunca funciona así: hay “más o menos”, “un poco”, “bastante”.</p>
+<p>En 1965, Lotfi Zadeh propuso los <b>conjuntos difusos</b>: en lugar de decir si algo pertenece o no a un grupo, decimos <b>cuánto</b> pertenece, con un número entre 0 y 1. Ese número se llama <b>grado de pertenencia</b>.</p>
+<h3>🔋 Pruébalo: ¿está “baja” tu batería?</h3>
+<div class="card">
+<div class="row"><span>Batería</span><span id="b1v">25 %</span></div>
+<input type="range" id="b1" min="0" max="100" value="25">
+<div class="two">
+<div><b>Lógica clásica</b> <small>(corte en 20 %)</small><div class="big" id="cl">0</div><small id="clt"></small></div>
+<div><b>Lógica difusa</b><div id="fz"></div></div>
+</div>
+<div id="ch1"></div>
+<small>Las curvas se llaman <b>funciones de pertenencia</b>. La línea vertical es tu batería actual.</small>
+</div>
+<details><summary>Idea clave</summary>Un mismo valor puede pertenecer a <b>varios conjuntos a la vez</b>. Con 25 %, la batería es un poco “Baja” y un poco “Media”. La clásica no puede decir eso.</details>
+</section>
+
+<section id="m2">
+<div class="kick">Módulo 2 · Conocimiento procedimental (saber cómo)</div>
+<h2>Los 3 pasos del pensamiento difuso</h2>
+<div class="card"><b>1. Fusificación:</b> convertir un número en etiquetas con grados (“vacío 0.7, medio 0.3”).<br><b>2. Inferencia:</b> aplicar reglas <code>SI … ENTONCES …</code>.<br><b>3. Defusificación:</b> mezclar las reglas activadas y obtener <b>una acción concreta</b>.</div>
+<h3>🤠 Ejemplo gamer: hambre estilo Red Dead Redemption 2</h3>
+<p>En RDR2, el estado de tu personaje depende de qué tan alimentado está: con hambre se desgastan sus núcleos y comer ayuda a recuperarlos. Imagina que el juego no usa un “hambre sí/no”, sino un sistema difuso que decide <b>cuánto necesita comer Arthur</b>. <small>(Es una versión simplificada para aprender, no el código real del juego.)</small></p>
+<div class="card">
+<div class="row"><span>Comida en el estómago</span><span id="hv">30 %</span></div>
+<input type="range" id="h" min="0" max="100" value="30">
+<div id="ch2"></div>
+<h3>Reglas</h3>
+<div id="hr"></div>
+<h3>Resultado (defusificación)</h3>
+<div class="row"><span>Necesidad de comer</span><span id="ho"></span></div>
+<div class="bar"><i id="hb" style="background:var(--ac)"></i></div>
+<div id="hmsg"></div>
+<small>Cálculo: promedio ponderado → (Σ grado × valor de la regla) ÷ Σ grados.</small>
+</div>
+</section>
+
+<section id="lab">
+<div class="kick">Laboratorio</div>
+<h2>Mini-retos</h2>
+<p>Tres actividades rápidas. Solo toca o mueve el deslizador.</p>
+<h3>Reto 1 · ¿Clásico o difuso?</h3>
+<div id="c1"></div>
+<div class="card" id="c1s" hidden></div>
+<h3>Reto 2 · El termómetro difuso</h3>
+<div class="card">
+<div class="row"><span>Temperatura del agua</span><span id="tpv">20 °C</span></div>
+<input type="range" id="tp" min="0" max="40" value="20">
+<div class="big" id="tpe" style="text-align:center"></div>
+<div id="tpb"></div>
+<div id="tpc"></div>
+<p id="tpm"></p>
+</div>
+<h3>Reto 3 · Arma las reglas de Arthur</h3>
+<div class="card">
+<p>Elige qué debe hacer Arthur según cuánta comida tiene.</p>
+<div id="rr"></div>
+<button class="btn" id="rk">Revisar</button>
+<p id="rm"></p>
+</div>
+</section>
+
+<section id="ar">
+<div class="kick">Realidad Aumentada</div>
+<h2>Mira la lógica difusa en tu mundo</h2>
+<p>Activa la cámara y apunta a tu celular o a tu cuarto. Las curvas flotan sobre lo que ves. Mueve el deslizador y elige la escena.</p>
+<div class="card">
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button class="btn" id="arc">📷 Activar cámara</button>
+<button class="btn alt" id="ar1">🔋 Batería viva</button>
+<button class="btn alt" id="ar2">🌡️ Termostato</button></div>
+<div style="position:relative;margin-top:10px">
+<video id="arv" autoplay playsinline muted style="width:100%;border-radius:12px;background:#222;display:block;aspect-ratio:4/3;object-fit:cover"></video>
+<canvas id="arx" width="640" height="480" style="position:absolute;inset:0;width:100%;height:100%"></canvas></div>
+<div class="row"><span id="arl">Batería</span><span id="arvv">25 %</span></div>
+<input type="range" id="arr" min="0" max="100" value="25">
+<small id="arn">Sin cámara también funciona: verás la escena sobre fondo oscuro.</small></div>
+</section>
+
+<section id="bot">
+<div class="kick">Inteligencia Artificial</div>
+<h2>FuzzyBot, tu tutor</h2>
+<p>Escribe tu escenario y FuzzyBot te guía por los 3 pasos.</p>
+<div class="card"><div id="cb" style="max-height:320px;overflow:auto"></div>
+<div style="display:flex;gap:6px;margin-top:8px"><input id="ci" placeholder="Tengo 15% de batería y faltan 2 horas" style="flex:1;padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit"><button class="btn" id="cs">Enviar</button></div></div>
+<details><summary>Quiero hablar con una IA de verdad</summary><p>Copia este prompt y pégalo en un asistente de IA (Claude, ChatGPT, Gemini):</p>
+<div class="card"><code id="pp" style="display:block;white-space:normal">Actúa como FuzzyBot, tutor de lógica difusa para adolescentes. Guíame paso a paso, con preguntas cortas, para fusificar mi escenario, crear 3 reglas SI–ENTONCES y defusificar la acción. Mi escenario: (escribe aquí tu caso)</code><button class="btn alt" id="cp" style="margin-top:8px">Copiar prompt</button></div></details>
+<details><summary>Generador de retos con IA</summary>Pídele a la IA: “Dame un escenario de videojuegos, deporte o música para practicar lógica difusa y revisa mis reglas”.</details>
+</section>
+
+<section id="m3">
+<div class="kick">Módulo 3 · Conocimiento actitudinal (saber ser)</div>
+<h2>Pensar con matices</h2>
+<p>La lógica difusa no es solo para máquinas. Es una actitud: evitar el “o todo o nada” y reconocer los grados.</p>
+<div class="two">
+<div class="card"><b>Pensamiento 0/1</b><br>“Eres mi amigo o mi enemigo.”<br>“Si no gané, fracasé.”</div>
+<div class="card"><b>Pensamiento difuso</b><br>“Confío en ti bastante, en algunas cosas.”<br>“Gané experiencia aunque no el primer lugar.”</div>
+</div>
+<div class="card"><b>Reflexiona:</b> piensa en una situación donde juzgaste en blanco o negro. ¿Qué “grises” no viste?<textarea placeholder="Tu reflexión (solo tú la ves)…"></textarea></div>
+<p class="note">Ojo: matizar no significa que todo valga. Algunas cosas, como respetar a los demás, no son negociables.</p>
+</section>
+
+<section id="quiz">
+<div class="kick">Reto final</div>
+<h2>¿Cuánto aprendiste?</h2>
+<div id="qz"></div>
+<div class="card" id="sc" hidden></div>
+</section>
+
+<section id="refs">
+<h2>Referencias</h2>
+<div class="ref">Assemblr. (2024). <i>Assemblr EDU: Crea experiencias de aprendizaje interactivas en 3D y RA</i> [Software]. https://edu.assemblrworld.com/</div>
+<div class="ref">Artivive. (2024). <i>Artivive: Plataforma de realidad aumentada para arte y educación</i> [Software]. https://www.artivive.com/</div>
+<div class="ref">D’Negri, C. E., y De Vito, E. L. (2006). Introducción al razonamiento aproximado: Lógica difusa. <i>Revista Americana de Medicina Respiratoria, 6</i>(3), 126–136. https://www.redalyc.org/articulo.oa?id=382138368006</div>
+<div class="ref">GeoGebra. (2024). <i>GeoGebra: Aplicaciones matemáticas interactivas</i> [Software]. https://www.geogebra.org/</div>
+<div class="ref">Martín del Brío, B., y Sanz Molina, A. (2006). <i>Redes neuronales y sistemas borrosos</i> (3.ª ed.). Ra-Ma Editorial.</div>
+<div class="ref">Morales, L. E. (2002). <i>Introducción a la lógica difusa</i>. Universidad Nacional Autónoma de México.</div>
+<div class="ref">Zadeh, L. A. (1965). Fuzzy sets. <i>Information and Control, 8</i>(3), 338–353. https://doi.org/10.1016/S0019-9958(65)90241-X</div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const trap=(x,a,b,c,d)=>x<a||x>d?0:(x>=b&&x<=c?1:(x<b?(x-a)/(b-a):(d-x)/(d-c)));
+const COL=["#2b7de0","#e0a82b","#1f9d55"];
+const batt=[["Baja",0,0,10,40],["Media",20,45,55,80],["Alta",60,90,100,100]];
+const hung=[["Vacío",0,0,10,40],["Medio",20,45,55,80],["Lleno",60,90,100,100]];
+function chart(sets,x){let s='<svg viewBox="0 0 300 120"><line x1="10" y1="100" x2="290" y2="100" stroke="currentColor" opacity=".4"/>';
+sets.forEach((t,i)=>{let p="";for(let v=0;v<=100;v+=2)p+=(10+v*2.8)+","+(100-trap(v,...t.slice(1))*85)+" ";
+s+=`<polyline points="${p}" fill="none" stroke="${COL[i]}" stroke-width="3"/><text x="${10+t[2]*2.8+(i==2?-14:0)}" y="116" font-size="10" fill="${COL[i]}">${t[0]}</text>`});
+return s+`<line x1="${10+x*2.8}" y1="8" x2="${10+x*2.8}" y2="100" stroke="#e0562b" stroke-width="2" stroke-dasharray="4"/></svg>`}
+const fuz=(sets,x)=>sets.map(t=>trap(x,...t.slice(1)));
+function bars(sets,g){return sets.map((t,i)=>`<div class="row"><span>${t[0]}</span><span>${g[i].toFixed(2)}</span></div><div class="bar"><i style="width:${g[i]*100}%;background:${COL[i]}"></i></div>`).join("")}
+function m1(){const x=+$("b1").value;$("b1v").textContent=x+" %";const c=x<20?1:0;$("cl").textContent=c;$("clt").textContent=c?"“Baja”: sí":"“Baja”: no";$("fz").innerHTML=bars(batt,fuz(batt,x));$("ch1").innerHTML=chart(batt,x)}
+const hRules=[["Vacío","Mucha necesidad",90],["Medio","Algo de necesidad",45],["Lleno","Ninguna necesidad",5]];
+function m2(){const x=+$("h").value;$("hv").textContent=x+" %";const g=fuz(hung,x);
+$("hr").innerHTML=hRules.map((r,i)=>`<div class="row" style="font-weight:400"><span>SI comida es <b>${r[0]}</b> ENTONCES <b>${r[1]}</b> (${r[2]})</span><span>${g[i].toFixed(2)}</span></div><div class="bar"><i style="width:${g[i]*100}%;background:${COL[i]}"></i></div>`).join("");
+const sw=g.reduce((a,b)=>a+b,0),o=g.reduce((a,v,i)=>a+v*hRules[i][2],0)/sw;
+$("ho").textContent=o.toFixed(0)+" / 100";$("hb").style.width=o+"%";
+$("hmsg").innerHTML="<b>Acción:</b> "+(o>70?"¡Arthur necesita comer ya! 🍖":o>30?"Conviene un snack pronto 🍞":"Está bien alimentado ✅");$("ch2").innerHTML=chart(hung,x)}
+
+/* ===== Mini-retos ===== */
+const C=[["Un foco: prendido o apagado",0],["Qué tan rápido va tu coche en un juego",1],["Una puerta: abierta o cerrada",0],["Qué tan cansado está tu personaje",1],["Qué tan lleno está un vaso",1]];
+let c1p=0,c1a=0;
+$("c1").innerHTML=C.map((c,i)=>`<div class="card q"><b>${c[0]}</b><button data-i="${i}" data-j="0">Clásico (0 o 1)</button><button data-i="${i}" data-j="1">Difuso (grados)</button><small></small></div>`).join("");
+$("c1").onclick=e=>{const b=e.target.closest("button");if(!b||b.parentNode.dataset.done)return;const i=+b.dataset.i,j=+b.dataset.j,p=b.parentNode;p.dataset.done=1;const ok=j==C[i][1];
+b.classList.add(ok?"good":"bad");if(!ok)p.querySelectorAll("button")[C[i][1]].classList.add("good");
+p.querySelector("small").textContent=ok?"¡Correcto!":(C[i][1]?"Aquí hay grados: no es solo sí o no.":"Aquí solo hay dos opciones.");
+c1p+=ok;c1a++;if(c1a==C.length){$("c1s").hidden=false;$("c1s").innerHTML=`<b>${c1p} / ${C.length}</b> ${c1p>=4?"¡Ya distingues lo difuso! 🎉":"Casi, repásalo con el Módulo 1."}`}};
+
+const tem=[["Frío",0,0,20,50],["Templado",30,55,65,80],["Caliente",65,85,100,100]];
+function tp(){const t=+$("tp").value,x=t*2.5;$("tpv").textContent=t+" °C";const g=fuz(tem,x);
+$("tpe").textContent=["🥶","🙂","🔥"][g.indexOf(Math.max(...g))];
+$("tpb").innerHTML=bars(tem,g);$("tpc").innerHTML=chart(tem,x);
+const n=tem.map((s,i)=>g[i]>0?`${Math.round(g[i]*100)} % ${s[0].toLowerCase()}`:"").filter(Boolean);
+$("tpm").innerHTML="El agua está: <b>"+n.join(" y ")+"</b>."}
+
+const RR=[["Vacío",0],["Medio",1],["Lleno",2]],OP=["Elige…","Comer mucho 🍖","Comer poco 🍞","No comer ✅"];
+$("rr").innerHTML=RR.map((r,i)=>`<div class="row" style="font-weight:400;align-items:center;margin:8px 0"><span>SI la comida está <b>${r[0]}</b> →</span><select id="s${i}" style="padding:6px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx)">${OP.map((o,j)=>`<option value="${j-1}">${o}</option>`).join("")}</select></div>`).join("");
+$("rk").onclick=()=>{let ok=0;RR.forEach((r,i)=>{if(+$("s"+i).value==r[1])ok++});
+$("rm").textContent=ok==3?"¡Perfecto! Armaste las 3 reglas 🎉":ok+" de 3 correctas. Pista: a menos comida, más necesidad de comer."};
+
+/* ===== Quiz final ===== */
+const Q=[["¿Qué valores puede tener un grado de pertenencia?",["Solo 0 o 1","Cualquier número entre 0 y 1","Solo números negativos"],1],["Una batería al 25 % puede ser…",["Solo “Baja”","Solo “Media”","Un poco “Baja” y un poco “Media”"],2],["¿Cuál es el orden correcto del proceso difuso?",["Defusificación, reglas, fusificación","Fusificación, reglas, defusificación","Reglas, defusificación, fusificación"],1],["“SI la comida es Vacío ENTONCES necesidad alta” es…",["Una regla SI–ENTONCES","Una función de pertenencia","Un número aleatorio"],0],["Pensar con matices significa…",["Que nada importa","Reconocer grados en lugar de blanco o negro","Nunca decidir"],1]];
+let pts=0,ans=0;
+$("qz").innerHTML=Q.map((q,i)=>`<div class="card q"><b>${i+1}. ${q[0]}</b>${q[1].map((o,j)=>`<button data-i="${i}" data-j="${j}">${o}</button>`).join("")}<small></small></div>`).join("");
+$("qz").onclick=e=>{const b=e.target.closest("button");if(!b||b.parentNode.dataset.done)return;const i=+b.dataset.i,j=+b.dataset.j,p=b.parentNode;p.dataset.done=1;const ok=j==Q[i][2];
+b.classList.add(ok?"good":"bad");if(!ok)p.querySelectorAll("button")[Q[i][2]].classList.add("good");p.querySelector("small").textContent=ok?"¡Correcto!":"Casi. Revisa el módulo correspondiente.";
+pts+=ok;ans++;if(ans==Q.length){$("sc").hidden=false;$("sc").innerHTML=`<div class="big">${pts} / ${Q.length}</div>${pts>=4?"¡Ya piensas en grises! 🎉":"Repasa los módulos y vuelve a intentarlo (recarga la página)."}`}};
+
+/* ===== RA ===== */
+let arM=1,ang=0;const cx=$("arx").getContext("2d");
+$("arc").onclick=async()=>{try{$("arv").srcObject=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}});$("arn").textContent="Cámara activa: apunta a tu celular o a tu cuarto."}catch(e){$("arn").textContent="No se pudo abrir la cámara (revisa el permiso). La escena se ve igual sobre fondo oscuro."}};
+$("ar1").onclick=()=>{arM=1};$("ar2").onclick=()=>{arM=2};
+function txt(t,x,y,s){cx.font="bold "+s+"px system-ui";cx.textAlign="center";cx.lineWidth=4;cx.strokeStyle="rgba(0,0,0,.7)";cx.strokeText(t,x,y);cx.fillStyle="#fff";cx.fillText(t,x,y)}
+function curves(sets,v,y0){const x0=60,w=520,h=150;cx.fillStyle="rgba(0,0,0,.55)";cx.fillRect(x0-20,y0-20,w+40,h+50);
+sets.forEach((t,i)=>{cx.beginPath();for(let p=0;p<=100;p+=2){const X=x0+p*w/100,Y=y0+h-trap(p,...t.slice(1))*h;p?cx.lineTo(X,Y):cx.moveTo(X,Y)}cx.strokeStyle=COL[i];cx.lineWidth=4;cx.stroke();txt(t[0],x0+t[2]*w/100+(i==2?-30:0),y0+h+18,16)});
+cx.strokeStyle="#ff7a4d";cx.lineWidth=3;cx.setLineDash([6,6]);cx.beginPath();cx.moveTo(x0+v*w/100,y0-10);cx.lineTo(x0+v*w/100,y0+h);cx.stroke();cx.setLineDash([])}
+function draw(){const v=+$("arr").value;cx.clearRect(0,0,640,480);
+if(arM==1){$("arl").textContent="Batería";$("arvv").textContent=v+" %";const g=fuz(batt,v);
+cx.fillStyle="rgba(0,0,0,.55)";cx.fillRect(190,20,260,140);cx.fillStyle="#fff";cx.fillRect(400,57,12,26);cx.strokeStyle="#fff";cx.lineWidth=4;cx.strokeRect(220,40,180,55);
+cx.fillStyle=v<20?"#e0562b":v<60?"#e0a82b":"#1f9d55";cx.fillRect(224,44,172*v/100,47);
+txt(v+" %",320,128,24);txt(batt.map((s,i)=>s[0]+" "+g[i].toFixed(2)).join(" · "),320,152,14);curves(batt,v,230)}
+else{const t=v*.4,g=fuz(tem,v),sp=(g[1]*.08+g[2]*.4)/((g[0]+g[1]+g[2])||1);ang+=sp;$("arl").textContent="Temperatura";$("arvv").textContent=t.toFixed(0)+" °C";
+cx.fillStyle="rgba(0,0,0,.55)";cx.fillRect(190,10,260,170);cx.save();cx.translate(320,80);cx.rotate(ang);
+for(let k=0;k<3;k++){cx.rotate(2.094);cx.fillStyle="rgba(93,162,255,.9)";cx.beginPath();cx.ellipse(0,-32,15,34,0,0,7);cx.fill()}
+cx.restore();cx.fillStyle="#fff";cx.beginPath();cx.arc(320,80,9,0,7);cx.fill();
+txt(t.toFixed(0)+" °C · ventilador "+Math.round(sp/.4*100)+" %",320,170,16);curves(tem,v,230)}
+requestAnimationFrame(draw)}
+
+/* ===== FuzzyBot ===== */
+const hrs=[["Poco",0,0,1,3],["Mucho",2,4,8,8]];
+const BR=[[0,0,60,"Baja y Poco → ahorro medio"],[0,1,95,"Baja y Mucho → ahorro máximo"],[1,0,20,"Media y Poco → ahorro leve"],[1,1,50,"Media y Mucho → ahorro medio"],[2,0,0,"Alta y Poco → sin ahorro"],[2,1,10,"Alta y Mucho → ahorro mínimo"]];
+function say(w,h){const d=document.createElement("div");d.style.cssText="margin:8px 0;padding:8px 12px;border-radius:12px;max-width:92%;"+(w?"background:var(--ac2);color:#fff;margin-left:auto":"background:var(--bd)");d.innerHTML=h;$("cb").appendChild(d);$("cb").scrollTop=1e5}
+function bot(t){const m=t.match(/(\d+(?:[.,]\d+)?)\s*%/),h=t.match(/(\d+(?:[.,]\d+)?)\s*(?:h\b|hr|hora)/i);
+if(!m){say(0,"No encontré el porcentaje de batería. Escríbelo así: <i>15%</i> 🔋");return}
+if(!h){say(0,"¿Cuántas horas faltan para cargar? Ej: <i>2 horas</i> 🕒");return}
+const b=Math.min(100,+m[1].replace(",",".")),hh=Math.min(8,+h[1].replace(",","."));
+const gb=fuz(batt,b),gt=hrs.map(s=>trap(hh,...s.slice(1)));
+const f=BR.map(r=>Math.min(gb[r[0]],gt[r[1]])),sw=f.reduce((a,v)=>a+v,0)||1,o=f.reduce((a,v,i)=>a+v*BR[i][2],0)/sw;
+say(0,"<b>Paso 1 · Fusificación</b><br>Batería "+b+" %: "+batt.map((s,i)=>s[0]+" "+gb[i].toFixed(2)).join(", ")+"<br>Tiempo "+hh+" h: "+hrs.map((s,i)=>s[0]+" "+gt[i].toFixed(2)).join(", ")+"<br><br><b>Paso 2 · Reglas activas</b><br>"+BR.map((r,i)=>f[i]>0?"• "+r[3]+" ("+f[i].toFixed(2)+")":"").filter(Boolean).join("<br>")+"<br><br><b>Paso 3 · Defusificación</b><br>Nivel de ahorro: <b>"+o.toFixed(0)+" %</b> → "+(o>75?"modo ahorro extremo 🔥":o>40?"activa el modo ahorro":o>15?"baja un poco el brillo":"sin cambios 😎"))}
+$("cs").onclick=()=>{const t=$("ci").value.trim();if(!t)return;say(1,t.replace(/</g,"&lt;"));$("ci").value="";bot(t)};
+$("ci").onkeydown=e=>{if(e.key=="Enter")$("cs").click()};
+$("cp").onclick=()=>{navigator.clipboard.writeText($("pp").textContent).then(()=>$("cp").textContent="¡Copiado!")};
+say(0,"¡Hola! Soy FuzzyBot 🤖 Cuéntame tu escenario con batería y horas. Ej: <i>Tengo 15% de batería y faltan 2 horas</i>");
+
+/* ===== Inicio ===== */
+$("b1").oninput=m1;$("h").oninput=m2;$("tp").oninput=tp;m1();m2();tp();draw();
+</script></body></html>
